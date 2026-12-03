@@ -1,8 +1,8 @@
 <meta charset="utf-8">
 <title>3~7세 영어 놀이 · 아빠 놀이연구소</title>
-<meta name="description" content="가입·설치 없이 바로. 단어 카드 · 동요 · 듣고 찾기 게임. 광고 없음, 무료.">
+<meta name="description" content="가입·설치 없이 바로. 3·4·5세 나이별 단어 카드 · 동요 · 듣고 찾기 게임. 광고 없음, 무료.">
 <meta property="og:title" content="3~7세 영어 놀이 · 아빠 놀이연구소">
-<meta property="og:description" content="가입·설치 없이 바로. 단어 카드 · 동요 · 듣고 찾기 게임. 광고 없음, 무료.">
+<meta property="og:description" content="가입·설치 없이 바로. 3·4·5세 나이별 단어 카드 · 동요 · 듣고 찾기 게임. 광고 없음, 무료.">
 <meta property="og:image" content="https://najaws.github.io/appa-playlab/english/og.jpg">
 <meta property="og:url" content="https://najaws.github.io/appa-playlab/english/">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -21,14 +21,14 @@
 [hidden]{display:none!important}
 html,body{height:100%}
 body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.4 'Jua',system-ui,sans-serif;overflow:hidden;user-select:none}
-.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:12px max(4vw,14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(4vw,14px,env(safe-area-inset-left,0px));max-width:760px;margin:0 auto}
+.app{height:100%;display:flex;flex-direction:column;gap:10px;padding:12px max(4vw,14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(4vw,14px,env(safe-area-inset-left,0px));max-width:760px;margin:0 auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .modes{display:flex;background:rgba(255,255,255,.3);border-radius:999px;padding:4px;gap:4px}
 .mode{border:0;border-radius:999px;padding:8px 12px;font:inherit;font-size:17px;background:transparent;color:var(--white);cursor:pointer;white-space:nowrap;min-height:44px}
 .mode[aria-pressed=true]{background:var(--white);color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.15)}
 .stars{display:flex;align-items:center;gap:6px;background:var(--white);border-radius:999px;padding:6px 14px 6px 8px;font:800 22px 'Baloo 2',sans-serif;white-space:nowrap}
 .stars svg{width:30px;height:30px}
-.view{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:0}
+.view{flex:1 1 0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;min-height:0}
 .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .tab{border:0;border-radius:18px;padding:8px 4px 6px;background:rgba(255,255,255,.35);color:var(--white);font:inherit;font-size:16px;cursor:pointer;display:grid;justify-items:center;gap:2px;min-height:64px}
 .tab b{font-size:28px;line-height:1;font-weight:400}
@@ -103,8 +103,13 @@ body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.4 'Jua',system-
 .lvtabs{grid-template-columns:repeat(4,minmax(0,1fr))}
 .lvtabs .tab{font-size:14px;line-height:1.15;text-align:center;padding:8px 2px 6px;word-break:keep-all}
 .lvtabs .tab.lock{opacity:.55}
-#tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-#tabs .tab{font-size:14px}
+#tabs{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;padding-bottom:4px}
+#tabs::-webkit-scrollbar{display:none}
+#tabs .tab{flex:0 0 auto;min-width:70px;font-size:14px;padding:8px 10px 6px;white-space:nowrap}
+.ages{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.25);border-radius:999px;padding:4px;align-self:center}
+.ages span{color:#fff;font-size:14px;padding:0 4px 0 10px}
+.age{border:0;border-radius:999px;padding:6px 18px;font:inherit;font-size:17px;background:transparent;color:#fff;cursor:pointer;min-height:40px}
+.age[aria-pressed=true]{background:var(--sun);color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.15)}
 .grid4.six{grid-template-rows:repeat(3,minmax(0,1fr))}
 .grid4.six .em{font-size:min(10vh,17vw,100px)}
 .game{position:relative}
@@ -137,6 +142,8 @@ body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.4 'Jua',system-
     </div>
     <div class="stars" aria-label="모은 별"><svg viewBox="0 0 24 24"><path fill="#ffc928" stroke="#e0a400" stroke-width="1.2" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><span id="starN">0</span></div>
   </div>
+
+  <div class="ages" id="ages"><span>나이</span><button class="age" data-a="3">3세</button><button class="age" data-a="4">4세</button><button class="age" data-a="5">5세</button></div>
 
   <section class="view" id="vCards">
     <div class="tabs" id="tabs"></div>
@@ -203,14 +210,41 @@ body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.4 'Jua',system-
 
 <script>
 {
-const SETS=[
- {key:'animals',ko:'동물',icon:'🐶',color:'#ff7a59',words:[['dog','강아지','🐶'],['cat','고양이','🐱'],['rabbit','토끼','🐰'],['bear','곰','🐻'],['lion','사자','🦁'],['monkey','원숭이','🐵'],['elephant','코끼리','🐘'],['fish','물고기','🐟'],['pig','돼지','🐷'],['cow','소','🐮'],['duck','오리','🦆'],['horse','말','🐴']]},
- {key:'fruits',ko:'과일',icon:'🍎',color:'#2fbf71',words:[['apple','사과','🍎'],['banana','바나나','🍌'],['grape','포도','🍇'],['orange','오렌지','🍊'],['strawberry','딸기','🍓'],['watermelon','수박','🍉'],['peach','복숭아','🍑'],['lemon','레몬','🍋'],['cherry','체리','🍒'],['pineapple','파인애플','🍍'],['pear','배','🍐'],['melon','멜론','🍈']]},
- {key:'colors',ko:'색깔',icon:'🎨',color:'#8a5cf6',words:[['red','빨간색','🔴'],['blue','파란색','🔵'],['yellow','노란색','🟡'],['green','초록색','🟢'],['orange','주황색','🟠'],['purple','보라색','🟣'],['black','검은색','⚫'],['white','하얀색','⚪'],['brown','갈색','🟤']]},
- {key:'cars',ko:'탈것',icon:'🚗',color:'#f2557d',words:[['car','자동차','🚗'],['bus','버스','🚌'],['train','기차','🚂'],['airplane','비행기','✈️'],['boat','배','⛵'],['bicycle','자전거','🚲'],['truck','트럭','🚚'],['rocket','로켓','🚀'],['taxi','택시','🚕'],['helicopter','헬리콥터','🚁'],['ship','큰 배','🚢'],['motorcycle','오토바이','🏍️']]},
- {key:'body',ko:'몸',icon:'✋',color:'#f08c1a',words:[['eye','눈','👁️'],['ear','귀','👂'],['nose','코','👃'],['mouth','입','👄'],['hand','손','✋'],['foot','발','🦶'],['tooth','이','🦷'],['leg','다리','🦵'],['arm','팔','💪']]},
- {key:'food',ko:'음식',icon:'🍞',color:'#c46a2b',words:[['bread','빵','🍞'],['milk','우유','🥛'],['rice','밥','🍚'],['egg','달걀','🥚'],['pizza','피자','🍕'],['cookie','쿠키','🍪'],['ice cream','아이스크림','🍦'],['cheese','치즈','🧀'],['cake','케이크','🍰'],['carrot','당근','🥕'],['candy','사탕','🍬'],['juice','주스','🧃']]}
-];
+/* Words by age (3~5세). Picked from what children first meet in English: everyday objects first,
+   then numbers, family, clothes and simple actions, then opposites, feelings, weather and places
+   (the early topics of Pre-K picture vocabularies and the Cambridge Pre A1 Starters topic list).
+   ask: how the find game asks for it. where = "Where is the dog?", find = "Find red!", who = "Who can run?" */
+const AGES={
+ 3:[
+  {key:'animals',ko:'동물',icon:'🐶',color:'#ff7a59',words:[['dog','강아지','🐶'],['cat','고양이','🐱'],['fish','물고기','🐟'],['bird','새','🐦'],['duck','오리','🦆'],['cow','소','🐮'],['pig','돼지','🐷'],['bear','곰','🐻']]},
+  {key:'food',ko:'먹을 것',icon:'🍎',color:'#2fbf71',words:[['apple','사과','🍎'],['banana','바나나','🍌'],['milk','우유','🥛'],['water','물','💧'],['bread','빵','🍞'],['egg','달걀','🥚'],['cookie','쿠키','🍪'],['juice','주스','🧃']]},
+  {key:'colors',ko:'색깔',icon:'🎨',color:'#8a5cf6',ask:'find',words:[['red','빨간색','🔴'],['blue','파란색','🔵'],['yellow','노란색','🟡'],['green','초록색','🟢'],['black','검은색','⚫'],['white','하얀색','⚪']]},
+  {key:'body',ko:'몸',icon:'✋',color:'#f08c1a',words:[['eye','눈','👁️'],['ear','귀','👂'],['nose','코','👃'],['mouth','입','👄'],['hand','손','✋'],['foot','발','🦶']]},
+  {key:'things',ko:'물건',icon:'⚽',color:'#f2557d',words:[['ball','공','⚽'],['car','자동차','🚗'],['book','책','📕'],['cup','컵','☕'],['hat','모자','👒'],['shoe','신발','👟'],['bed','침대','🛏️'],['bus','버스','🚌']]},
+  {key:'sky',ko:'하늘·꽃',icon:'☀️',color:'#16a3b8',words:[['sun','해','☀️'],['moon','달','🌙'],['star','별','⭐'],['tree','나무','🌳'],['flower','꽃','🌸'],['rain','비','🌧️']]}
+ ],
+ 4:[
+  {key:'numbers',ko:'숫자',icon:'🔢',color:'#5b6cf0',ask:'find',words:[['one','하나','1️⃣'],['two','둘','2️⃣'],['three','셋','3️⃣'],['four','넷','4️⃣'],['five','다섯','5️⃣'],['six','여섯','6️⃣'],['seven','일곱','7️⃣'],['eight','여덟','8️⃣'],['nine','아홉','9️⃣'],['ten','열','🔟']]},
+  {key:'family',ko:'가족',icon:'👪',color:'#e0558a',ask:'find',words:[['mom','엄마','👩'],['dad','아빠','👨'],['baby','아기','👶'],['grandma','할머니','👵'],['grandpa','할아버지','👴'],['brother','남자 형제','👦'],['sister','여자 형제','👧'],['friends','친구들','🧑‍🤝‍🧑']]},
+  {key:'clothes',ko:'옷',icon:'👕',color:'#16a3b8',ask:'find',words:[['shirt','셔츠','👕'],['pants','바지','👖'],['dress','원피스','👗'],['socks','양말','🧦'],['shoes','신발','👟'],['cap','모자','🧢'],['coat','외투','🧥'],['gloves','장갑','🧤']]},
+  {key:'toys',ko:'장난감',icon:'🧸',color:'#f08c1a',words:[['teddy bear','곰 인형','🧸'],['doll','인형','🪆'],['kite','연','🪁'],['robot','로봇','🤖'],['blocks','블록','🧱'],['balloon','풍선','🎈'],['drum','북','🥁'],['puzzle','퍼즐','🧩']]},
+  {key:'animals',ko:'동물',icon:'🦁',color:'#ff7a59',words:[['lion','사자','🦁'],['tiger','호랑이','🐯'],['monkey','원숭이','🐵'],['elephant','코끼리','🐘'],['rabbit','토끼','🐰'],['horse','말','🐴'],['sheep','양','🐑'],['frog','개구리','🐸'],['snake','뱀','🐍'],['chicken','닭','🐔']]},
+  {key:'food',ko:'음식',icon:'🍕',color:'#2fbf71',words:[['rice','밥','🍚'],['cake','케이크','🍰'],['pizza','피자','🍕'],['cheese','치즈','🧀'],['carrot','당근','🥕'],['strawberry','딸기','🍓'],['grape','포도','🍇'],['orange','오렌지','🍊'],['ice cream','아이스크림','🍦'],['candy','사탕','🍬']]},
+  {key:'actions',ko:'동작',icon:'🏃',color:'#c46a2b',ask:'who',words:[['eat','먹다','😋'],['drink','마시다','🥤'],['sleep','자다','😴'],['run','달리다','🏃'],['walk','걷다','🚶'],['swim','수영하다','🏊'],['sing','노래하다','🎤'],['dance','춤추다','💃'],['clap','손뼉 치다','👏'],['wave','손 흔들다','👋']]},
+  {key:'cars',ko:'탈것',icon:'🚂',color:'#f2557d',words:[['train','기차','🚂'],['airplane','비행기','✈️'],['boat','배','⛵'],['bicycle','자전거','🚲'],['truck','트럭','🚚'],['taxi','택시','🚕']]}
+ ],
+ 5:[
+  {key:'opposites',ko:'반대말',icon:'↕️',color:'#5b6cf0',ask:'find',words:[['big','큰','🐘'],['small','작은','🐭'],['hot','뜨거운','🔥'],['cold','차가운','🧊'],['fast','빠른','🐆'],['slow','느린','🐢'],['up','위','⬆️'],['down','아래','⬇️'],['open','열린','🔓'],['closed','닫힌','🔒']]},
+  {key:'feelings',ko:'기분',icon:'😀',color:'#e0558a',ask:'find',words:[['happy','기쁜','😀'],['sad','슬픈','😢'],['angry','화난','😠'],['scared','무서운','😨'],['tired','피곤한','😫'],['surprised','놀란','😲'],['sick','아픈','🤒'],['shy','부끄러운','😳']]},
+  {key:'weather',ko:'날씨',icon:'🌦️',color:'#16a3b8',ask:'find',words:[['sunny','맑은','☀️'],['rainy','비 오는','🌧️'],['cloudy','흐린','☁️'],['snowy','눈 오는','❄️'],['windy','바람 부는','💨'],['stormy','폭풍 치는','⛈️'],['rainbow','무지개','🌈']]},
+  {key:'places',ko:'장소',icon:'🏫',color:'#8a5cf6',words:[['house','집','🏠'],['school','학교','🏫'],['park','공원','🏞️'],['hospital','병원','🏥'],['store','가게','🏪'],['beach','해변','🏖️'],['farm','농장','🚜'],['bathroom','욕실','🛁']]},
+  {key:'actions',ko:'동작',icon:'✍️',color:'#c46a2b',ask:'who',words:[['read','읽다','📖'],['write','쓰다','✍️'],['draw','그리다','🖍️'],['cook','요리하다','🍳'],['climb','오르다','🧗'],['cry','울다','😭'],['laugh','웃다','😂'],['wash','씻다','🧼'],['brush','닦다','🪥'],['ride','타다','🚴']]},
+  {key:'animals',ko:'바다·곤충',icon:'🦋',color:'#2fbf71',words:[['whale','고래','🐋'],['shark','상어','🦈'],['octopus','문어','🐙'],['crab','게','🦀'],['owl','부엉이','🦉'],['bee','벌','🐝'],['butterfly','나비','🦋'],['ant','개미','🐜'],['spider','거미','🕷️'],['dinosaur','공룡','🦖']]},
+  {key:'school',ko:'학교 물건',icon:'✏️',color:'#f08c1a',words:[['pencil','연필','✏️'],['bag','가방','🎒'],['ruler','자','📏'],['clock','시계','🕐'],['paper','종이','📄'],['computer','컴퓨터','💻']]},
+  {key:'nature',ko:'자연',icon:'⛰️',color:'#ff7a59',words:[['mountain','산','⛰️'],['sea','바다','🌊'],['leaf','나뭇잎','🍃'],['grass','풀','🌿'],['rock','바위','🪨'],['snowman','눈사람','⛄']]}
+ ]
+};
+let age=5,SETS=AGES[5];
 
 /* Songs: all traditional, public domain. Token = syllable:note:beats (beats default 1). A trailing _ joins the next syllable with no space. */
 const TW1=['Twin_:C4 kle,:C4 twin_:G4 kle,:G4 lit_:A4 tle:A4 star,:G4:2','반짝 반짝 작은 별'];
@@ -255,8 +289,8 @@ SONGS.forEach(s=>s.lines=s.lines.map(([t,ko,icon])=>{
 const $=id=>document.getElementById(id);
 const deck=$('deck'),dots=$('dots'),tabs=$('tabs');
 let set=0,idx=0,stars=0,heard={},tts=null,mode='cards',song=0,slow=true;
-try{const s=JSON.parse(localStorage.getItem('wc')||'{}');stars=s.stars||0;heard=s.heard||{};if(typeof s.set==='number')set=s.set;if(typeof s.song==='number')song=s.song;if(s.mode)mode=s.mode;if(s.slow===false)slow=false}catch(e){}
-const save=()=>{try{localStorage.setItem('wc',JSON.stringify({stars,heard,set,song,mode,slow}))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('wc')||'{}');stars=s.stars||0;heard=s.heard||{};if(typeof s.set==='number')set=s.set;if(typeof s.song==='number')song=s.song;if(s.mode)mode=s.mode;if(s.slow===false)slow=false;if(AGES[s.age])age=s.age}catch(e){}
+const save=()=>{try{localStorage.setItem('wc',JSON.stringify({stars,heard,set,song,mode,slow,age}))}catch(e){}};
 try{window.claude?.use?.('tts').then(t=>{tts=t}).catch(()=>{})}catch(e){}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const STAR='<svg class="done" viewBox="0 0 24 24"><path fill="#ffc928" stroke="#fff" stroke-width="1.4" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>';
@@ -407,10 +441,12 @@ const PAIRS=[
  [['hen','🐔'],['pen','🖊️'],['ten','🔟'],['men','👬']],
  [['cake','🎂'],['snake','🐍'],['lake','🏞️'],['steak','🥩']]
 ];
-const ALLW=SETS.flatMap(s=>s.words.map(w=>({w:w[0],ko:w[1],em:w[2],color:s.color,cat:s.key})));
+const toItems=sets=>sets.flatMap(s=>s.words.map(w=>({w:w[0],ko:w[1],em:w[2],color:s.color,cat:s.key,ask:s.ask||'where'})));
+const EVERY=toItems(Object.values(AGES).flat());
+let ALLW=toItems(SETS);
 const PAIRW=PAIRS.flatMap((set,i)=>set.map(([w,em])=>({w,em,set:i})));
 const sound=w=>/^[ck]/.test(w)?'k':w[0];
-const PH=(()=>{const seen={};return [...ALLW,...PAIRW].filter(x=>{if(seen[x.w]||/^[aeiou]/.test(x.w)||/^(ch|sh|th|wh|kn)/.test(x.w)||x.w.includes(' '))return false;return seen[x.w]=1})})();
+const PH=(()=>{const seen={};return [...EVERY,...PAIRW].filter(x=>{if(seen[x.w]||/^[aeiou]/.test(x.w)||/^(ch|sh|th|wh|kn)/.test(x.w)||x.w.includes(' '))return false;return seen[x.w]=1})})();
 let prog={unlocked:1,lv:1,perfect:{},missed:{}},gCat='all';
 try{Object.assign(prog,JSON.parse(localStorage.getItem('wcg')||'{}'))}catch(e){}
 const saveProg=()=>{try{localStorage.setItem('wcg',JSON.stringify(prog))}catch(e){}};
@@ -418,7 +454,7 @@ let round=[],gQ=0,cur=null,gLock=false,perfect=true;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const pickN=(arr,n,ok)=>{const out=[];for(const x of shuffle(arr)){if(out.length>=n)break;if(ok(x,out))out.push(x)}return out};
 const catPool=()=>gCat==='all'?ALLW:ALLW.filter(x=>x.cat===gCat);
-const prompt=t=>t.cat==='colors'?['Find',t.w+'!']:['Where is the',t.w+'?'];
+const prompt=t=>t.ask==='find'?['Find',t.w+'!']:t.ask==='who'?['Who can',t.w+'?']:['Where is the',t.w+'?'];
 function baseItems(lv){
   if(lv===3)return shuffle(PAIRS.map((_,i)=>i)).slice(0,ROUND).map(i=>{const g=PAIRW.filter(x=>x.set===i);return g[Math.floor(Math.random()*g.length)]});
   if(lv===4)return pickN(PH,ROUND,(x,out)=>out.every(o=>sound(o.w)!==sound(x.w)));
@@ -491,14 +527,19 @@ function toast(t){const el=$('toast');el.textContent=t;el.hidden=false;clearTime
 function party(icon,msg,next){$('partyPic').textContent=icon;$('partyMsg').textContent=msg;$('party').hidden=false;$('partyBtn').onclick=()=>{$('party').hidden=true;next()};speak('Great job!',0.9)}
 function setMode(m){
   mode=m;save();stopAll();
-  $('vCards').hidden=m!=='cards';$('vSongs').hidden=m!=='songs';$('vGame').hidden=m!=='game';
+  $('ages').hidden=m==='songs';$('vCards').hidden=m!=='cards';$('vSongs').hidden=m!=='songs';$('vGame').hidden=m!=='game';
   $('mCards').setAttribute('aria-pressed',m==='cards');$('mSongs').setAttribute('aria-pressed',m==='songs');$('mGame').setAttribute('aria-pressed',m==='game');
 }
 $('mCards').onclick=()=>setMode('cards');
 $('mSongs').onclick=()=>setMode('songs');
 $('mGame').onclick=()=>{setMode('game');sayAsk()};
 $('gtabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;const n=+b.dataset.n;if(n>prog.unlocked)return toast(`앞 단계에서 한 번에 다 맞힌 판이 ${NEED}번 있으면 열려요`);stopAll();prog.lv=n;saveProg();newRound(true)};
-$('gCat').innerHTML=[['all','🎲 모두'],...SETS.map(x=>[x.key,x.icon+' '+x.ko])].map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+function applyAge(a){
+  age=a;SETS=AGES[a];ALLW=toItems(SETS);if(set>=SETS.length)set=0;gCat='all';
+  $('gCat').innerHTML=[['all','🎲 모두'],...SETS.map(x=>[x.key,x.icon+' '+x.ko])].map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+  [...$('ages').querySelectorAll('.age')].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===a));
+}
+$('ages').onclick=e=>{const b=e.target.closest('.age');if(!b)return;stopAll();applyAge(+b.dataset.a);set=0;save();renderTabs();renderDeck();newRound(mode==='game')};
 $('gCat').onchange=()=>{gCat=$('gCat').value;newRound(true)};
 let unlockArmed=false;
 $('unlockAll').onclick=()=>{if(!unlockArmed){unlockArmed=true;$('unlockAll').textContent='정말 다 열까요?';setTimeout(()=>{unlockArmed=false;$('unlockAll').textContent='🔓 단계 열기'},4000);return}prog.unlocked=LEVELS.length;saveProg();renderGameChrome();toast('모든 단계를 열었어요')};
@@ -526,7 +567,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()})
 if('speechSynthesis' in window){try{speechSynthesis.getVoices()}catch(e){}}
 
 $('starN').textContent=stars;
-renderTabs();renderDeck();renderSongTabs();renderSong();newRound(false);setMode(mode);
+applyAge(age);renderTabs();renderDeck();renderSongTabs();renderSong();newRound(false);setMode(mode);
 }
 </script>
 <script src="../timer.js"></script>
